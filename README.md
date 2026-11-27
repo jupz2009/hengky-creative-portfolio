@@ -68,3 +68,7 @@ Important:
 - The SQL policies assume this is a private single-admin site; only create trusted admin accounts.
 - Set storage file-size limits in Supabase appropriate to your plan. Large video uploads may require resumable uploads and a suitable storage plan.
 - The profile photo uses the Supabase URL once saved; the local `assets/profile.jpg` remains a fallback.
+
+
+## Full Website Update
+See `PETUNJUK-FULL-UPDATE.txt` for installation and verification instructions. The content manager adds editable Skills, Services, Contact details, and a visitor-controlled light/dark theme.

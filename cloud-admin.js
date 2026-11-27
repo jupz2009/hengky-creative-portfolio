@@ -38,9 +38,10 @@
     $("#cloudWorksList").innerHTML=rows.map(r=>`<div class="cloud-work-row">
       ${r.media_type==="video"?`<video src="${safe(r.media_url)}" muted></video>`:`<img src="${safe(r.media_url)}" alt="">`}
       <div class="work-meta"><b>${safe(r.title)}</b><small>${safe(r.category)} · ${safe(r.media_type)}</small></div>
-      <button type="button" data-cloud-delete="${safe(r.id)}">DELETE</button>
+      <button type="button" data-cloud-edit="${safe(r.id)}">EDIT</button><button type="button" data-cloud-delete="${safe(r.id)}">DELETE</button>
     </div>`).join("")||"<p>Belum ada karya yang diunggah.</p>";
     document.querySelectorAll("[data-cloud-delete]").forEach(b=>b.onclick=()=>deleteWork(b.dataset.cloudDelete));
+    document.querySelectorAll("[data-cloud-edit]").forEach(b=>b.onclick=()=>editWork(b.dataset.cloudEdit));
     renderPublicWorks();
   }
   function renderPublicWorks(){
@@ -98,6 +99,19 @@
       e.target.reset();status("#workStatus","Berhasil dipublikasikan!");setTab("manage");
     }catch(err){status("#workStatus","Upload gagal: "+err.message);}
   });
+  async function editWork(id){
+    const item=rows.find(r=>r.id===id);if(!item)return;
+    const title=prompt("Judul karya:",item.title||"");if(title===null)return;
+    const category=prompt("Kategori (Graphic Design / Photography / Videography / Branding / 3D & Motion):",item.category||"");if(category===null)return;
+    const description=prompt("Deskripsi karya:",item.description||"");if(description===null)return;
+    if(!title.trim()||!category.trim()){alert("Judul dan kategori wajib diisi.");return;}
+    const {error}=await client.from("portfolio_projects").update({
+      title:title.trim(),category:category.trim(),description:description.trim()
+    }).eq("id",id);
+    if(error){alert("Gagal memperbarui: "+error.message);return;}
+    await loadWorks();
+    alert("Detail karya berhasil diperbarui.");
+  }
   async function deleteWork(id){
     const item=rows.find(r=>r.id===id);if(!item||!confirm("Hapus karya ini?"))return;
     const {error}=await client.from("portfolio_projects").delete().eq("id",id);
