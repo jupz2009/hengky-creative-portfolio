@@ -49,3 +49,22 @@ The palette is inspired by bold red/black superhero-comic aesthetics; it does no
 
 ## Cinematic opening intro
 The opening screen shows an animated red web motif, HK monogram, portfolio title, progress line, and a Skip Intro button. It automatically closes after about 3.1 seconds. The intro respects reduced-motion preferences.
+
+
+## Cloud admin (Supabase) setup
+This version includes direct browser uploads for profile photos and image/video projects, plus a Spider-Red cursor trail.
+GitHub Pages is static hosting; uploads require Supabase.
+
+1. Create a Supabase project.
+2. In SQL Editor, run `supabase-setup.sql`.
+3. In Storage, create a PUBLIC bucket named `portfolio-media`.
+4. In Authentication > Users, create your admin user (disable public sign-ups in Auth settings).
+5. Copy the Project URL and anon/public key into `supabase-config.js`.
+6. Commit and push the files to GitHub Pages.
+7. Open the website and use ADMIN at the footer to log in.
+
+Important:
+- Never put the Supabase service_role key in frontend code.
+- The SQL policies assume this is a private single-admin site; only create trusted admin accounts.
+- Set storage file-size limits in Supabase appropriate to your plan. Large video uploads may require resumable uploads and a suitable storage plan.
+- The profile photo uses the Supabase URL once saved; the local `assets/profile.jpg` remains a fallback.
