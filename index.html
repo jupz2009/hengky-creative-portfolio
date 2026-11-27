@@ -68,5 +68,61 @@
     <div class="admin-content hidden" id="tab-profile"><h3>PROFILE CONTENT</h3><p>Profile editing is prepared for the next backend integration. Update the text in <code>app.js</code> for now.</p></div>
     <div class="admin-content hidden" id="tab-settings"><h3>LOCAL DATA</h3><p>Projects are saved in this browser using local storage. Export a backup before clearing browser data.</p><button class="button outline" id="exportData">EXPORT BACKUP JSON ↓</button><label class="import-label">IMPORT BACKUP JSON<input id="importData" type="file" accept="application/json"></label><p class="warning">Important: this starter dashboard is not protected by online authentication. Do not publish it as a secure multi-user admin panel until backend authentication is connected.</p></div>
   </div></div>
+
+  <div class="modal" id="cloudAdminModal" aria-label="Cloud admin dashboard">
+    <div class="admin-panel cloud-panel">
+      <div class="admin-top">
+        <div><small>HK / PRIVATE CONTENT STUDIO</small><h2>CREATOR DASHBOARD</h2></div>
+        <button class="close" id="cloudClose" type="button">✕</button>
+      </div>
+      <section id="cloudLogin">
+        <h3>ADMIN LOGIN</h3>
+        <p>Masuk untuk mengelola profil, foto, dan video portofolio.</p>
+        <form id="cloudLoginForm" class="cloud-form">
+          <label>EMAIL<input id="cloudEmail" type="email" required autocomplete="username" placeholder="Admin email"></label>
+          <label>PASSWORD<input id="cloudPassword" type="password" required autocomplete="current-password" placeholder="Password"></label>
+          <button class="button red-button" type="submit">LOGIN ↗</button>
+          <small id="cloudLoginStatus">Hubungkan Supabase terlebih dahulu melalui supabase-config.js.</small>
+        </form>
+      </section>
+      <section id="cloudDashboard" class="hidden">
+        <div class="cloud-toolbar"><span id="cloudWho">Signed in</span><button id="cloudLogout" class="button outline" type="button">LOGOUT</button></div>
+        <div class="admin-tabs cloud-tabs">
+          <button class="active" data-cloud-tab="profile">PROFILE</button>
+          <button data-cloud-tab="upload">UPLOAD WORK</button>
+          <button data-cloud-tab="manage">MY WORKS</button>
+        </div>
+        <div class="cloud-content" id="cloudTab-profile">
+          <h3>PROFILE PHOTO</h3>
+          <p>Upload foto profil baru. Foto akan tersimpan online dan tampil di halaman utama.</p>
+          <form id="profileUploadForm" class="cloud-form">
+            <label>CHOOSE PROFILE PHOTO<input id="profileFile" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+            <button class="button red-button" type="submit">UPDATE PROFILE PHOTO</button>
+            <small id="profileStatus"></small>
+          </form>
+        </div>
+        <div class="cloud-content hidden" id="cloudTab-upload">
+          <h3>ADD NEW PROJECT</h3>
+          <form id="workUploadForm" class="cloud-form">
+            <label>PROJECT TITLE<input id="workTitle" required maxlength="100" placeholder="Project title"></label>
+            <label>CATEGORY<select id="workCategory"><option>Graphic Design</option><option>Photography</option><option>Videography</option><option>Branding</option><option>3D & Motion</option></select></label>
+            <label>DESCRIPTION<textarea id="workDescription" rows="3" maxlength="1000" placeholder="Tell the story behind this work"></textarea></label>
+            <label>MEDIA FILE<input id="workFile" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" required></label>
+            <small>Foto: JPG, PNG, WEBP. Video: MP4 atau WEBM. Batas ukuran mengikuti konfigurasi storage Supabase.</small>
+            <button class="button red-button" type="submit">UPLOAD & PUBLISH ↗</button>
+            <small id="workStatus"></small>
+          </form>
+        </div>
+        <div class="cloud-content hidden" id="cloudTab-manage">
+          <h3>PUBLISHED PROJECTS</h3>
+          <div id="cloudWorksList">Loading projects...</div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <canvas id="spiderCursorCanvas" aria-hidden="true"></canvas>
+  <script src="supabase-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="cloud-admin.js"></script>
   <script src="app.js"></script>
 </body></html>
