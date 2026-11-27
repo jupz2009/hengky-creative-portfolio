@@ -33,4 +33,28 @@ $$("[data-tab]").forEach(b=>b.onclick=()=>{$$("[data-tab]").forEach(x=>x.classLi
 $("#exportData").onclick=()=>{let blob=new Blob([JSON.stringify(projects,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="hengky-portfolio-backup.json";a.click();URL.revokeObjectURL(a.href)};
 $("#importData").onchange=async e=>{try{let data=JSON.parse(await e.target.files[0].text());if(!Array.isArray(data))throw Error();projects=data;save();alert("Backup imported.")}catch{alert("Invalid backup file.")}};
 $("#contactForm").onsubmit=e=>{e.preventDefault();let d=new FormData(e.target),subject=encodeURIComponent("Portfolio inquiry from "+d.get("name")),body=encodeURIComponent(d.get("message")+"\n\nFrom: "+d.get("name")+" ("+d.get("email")+")");location.href=`mailto:hello@example.com?subject=${subject}&body=${body}`;$("#formStatus").textContent="Replace hello@example.com with your email in index.html."};
-renderProjects();renderAdmin();window.addEventListener("load",()=>setTimeout(()=>$("#loader").classList.add("done"),550));
+renderProjects();renderAdmin();
+function closeIntro(){const loader=$("#loader");if(loader&&!loader.classList.contains("done")){loader.classList.add("done");}}
+$("#skipIntro")?.addEventListener("click",closeIntro);
+window.addEventListener("load",()=>setTimeout(closeIntro,3100));
+
+
+
+// Scroll reveal and subtle pointer parallax for cinematic sections.
+const revealTargets = document.querySelectorAll(
+  ".about-grid, .skills-head, .skill, .work-heading, .project-card, .service-grid article, .contact-grid"
+);
+revealTargets.forEach(el => el.classList.add("reveal"));
+if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealTargets.forEach(el => revealObserver.observe(el));
+} else {
+  revealTargets.forEach(el => el.classList.add("is-visible"));
+}

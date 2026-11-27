@@ -24,7 +24,7 @@ No build tools or paid dependencies are required. Google Fonts require an intern
 - Projects are saved in the current browser's localStorage. They do not automatically sync to other devices or visitors.
 - Uploaded images are stored in browser storage; large files can exceed browser limits.
 - Contact form currently uses `mailto:` and needs your real email address.
-- Replace the portrait placeholder and sample projects with your own assets.
+- The homepage hero profile photo is stored at `assets/profile.jpg`. Replace that file to change the profile image; keep the same filename.
 
 ## Before public launch
 Connect a backend (for example Supabase or Firebase) for:
@@ -34,3 +34,18 @@ Connect a backend (for example Supabase or Firebase) for:
 4. Secure contact form handling
 
 Do not treat the local dashboard as a secure production admin panel.
+
+
+## Visual update — Spider Red Cinematic
+- High-contrast spider-inspired red, charcoal, and off-white palette
+- Animated radial web-line motif and glowing rings in hero
+- Floating hero portrait frame
+- Scroll reveal transitions
+- Hover shine and lift effects on project cards
+- Respects reduced-motion accessibility preferences
+
+The palette is inspired by bold red/black superhero-comic aesthetics; it does not include Spider-Man character artwork or logos.
+
+
+## Cinematic opening intro
+The opening screen shows an animated red web motif, HK monogram, portfolio title, progress line, and a Skip Intro button. It automatically closes after about 3.1 seconds. The intro respects reduced-motion preferences.
